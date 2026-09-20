@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy — DeHa Password Manager</title>
+    <meta
+      name="description"
+      content="Privacy policy for DeHa Password Manager, a Chrome extension that stores login fields in a local encrypted vault."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --text: #1c241c;
+        --muted: #4d5a4d;
+        --line: #d5ddd0;
+        --bg: #f6f4ec;
+        --card: #fffcf5;
+        --accent: #526c4d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.55;
+        color: var(--text);
+        background: var(--bg);
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.75rem 1.5rem 2rem;
+      }
+      h1 {
+        margin: 0 0 0.35rem;
+        font-size: 1.7rem;
+        line-height: 1.25;
+      }
+      h2 {
+        margin: 1.6rem 0 0.5rem;
+        font-size: 1.12rem;
+      }
+      p,
+      li {
+        color: var(--text);
+      }
+      .updated,
+      .note {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      ul {
+        padding-left: 1.2rem;
+      }
+      li {
+        margin: 0.35rem 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.92em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <h1>Privacy policy</h1>
+        <p class="updated">DeHa Password Manager · Last updated: 2026-09-21</p>
+
+        <p>
+          DeHa Password Manager is a Chrome extension that stores business and
+          personal login fields in an encrypted vault on this device. It does
+          not operate a DeHa account service and does not sync vault data to a
+          DeHa server.
+        </p>
+
+        <h2>Data DeHa stores locally</h2>
+        <p>
+          When you create a vault, DeHa stores an encrypted vault in this
+          browser’s IndexedDB. Encrypted records can include site profiles,
+          field mappings, company names, account titles, usernames, identifiers,
+          and secrets you save. Search metadata is also encrypted at rest.
+        </p>
+        <p>
+          An unlocked session may keep vault key material in
+          <code>chrome.storage.session</code> so the side panel and vault page
+          can work until you lock, idle-lock, or Chrome discards the session.
+        </p>
+        <p>
+          Optional host permissions are requested only for a site origin you
+          fill. DeHa does not receive a default content script on every website.
+        </p>
+
+        <h2>Data sent to websites</h2>
+        <p>
+          Values leave the vault only after you choose an account, review
+          destinations, and press Fill (or you explicitly capture selected
+          fields). DeHa does not automatically submit forms. The destination
+          website receives the values written into its fields.
+        </p>
+
+        <h2>Data DeHa does not collect</h2>
+        <p>
+          DeHa does not include product telemetry, analytics, remote AI, remote
+          favicons, or a vendor backend in this version. Encrypted backups you
+          export are files you choose to save; they are not uploaded by DeHa.
+        </p>
+
+        <h2>Backups and recovery</h2>
+        <p>
+          An encrypted <code>.dehavault</code> file can restore a snapshot if
+          you know that file’s backup password. Restore creates new live-vault
+          keys. DeHa cannot reset a forgotten master password or backup
+          password.
+        </p>
+
+        <h2>Permissions (why they exist)</h2>
+        <ul>
+          <li>
+            <strong>storage / unlimitedStorage</strong> — encrypted vault and
+            non-secret reminders.
+          </li>
+          <li>
+            <strong>activeTab / scripting</strong> — inspect and fill the tab
+            you started DeHa on, after you confirm Fill.
+          </li>
+          <li>
+            <strong>sidePanel / contextMenus</strong> — open DeHa’s trusted UI.
+          </li>
+          <li>
+            <strong>alarms / idle</strong> — lock the vault when the machine is
+            idle or locked.
+          </li>
+          <li>
+            <strong>optional</strong> <code>https://*/*</code>
+            <strong>host permission</strong> — granted per origin when you Fill
+            that site, not as silent expansion to the whole web.
+          </li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p>
+          Support:
+          <a href="mailto:ardemiraj@gmail.com">ardemiraj@gmail.com</a>
+        </p>
+        <p class="note">
+          This policy must match the shipped build. It does not claim cloud
+          sync, account recovery, or an independent audit.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
