@@ -14,9 +14,9 @@
         --text: #1c241c;
         --muted: #4d5a4d;
         --line: #d5ddd0;
-        --bg: #f6f4ec;
-        --card: #fffcf5;
-        --accent: #526c4d;
+        --bg: #f3f7f5;
+        --card: #ffffff;
+        --accent: #0b3b26;
       }
       * {
         box-sizing: border-box;
@@ -75,8 +75,18 @@
   <body>
     <main>
       <article>
-        <h1>Privacy policy</h1>
-        <p class="updated">DeHa Password Manager · Last updated: 2026-09-21</p>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
+          <svg width="42" height="42" viewBox="24 24 512 512" fill="none" aria-hidden="true">
+            <path d="M280 32 L460 82 Q494 91 492 128 L480 282 C472 394 393 477 280 528 C167 477 88 394 80 282 L68 128 Q66 91 100 82 Z" fill="#062216" stroke="#10B981" stroke-width="8" stroke-linejoin="round"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M148 150 H198 C246 150 273 186 273 251 C273 316 246 352 198 352 H154 L134 332 V164 Z M174 186 V316 H196 C221 316 234 294 234 251 C234 208 221 186 196 186 H174 Z" fill="#ECFDF5"/>
+            <path d="M294 156 Q294 150 300 150 H326 Q332 150 332 156 V233 H388 V156 Q388 150 394 150 H412 L426 164 V332 L406 352 H394 Q388 352 388 346 V269 H332 V346 Q332 352 326 352 H300 Q294 352 294 346 V269 L280 251 L294 233 Z" fill="#10B981"/>
+            <path d="M280 388 C289.4 388 297 395.6 297 405 C297 411.5 293.3 417.1 287.9 419.9 L292 448 H268 L272.1 419.9 C266.7 417.1 263 411.5 263 405 C263 395.6 270.6 388 280 388 Z" fill="#10B981"/>
+          </svg>
+          <div>
+            <h1 style="margin:0;">Privacy policy</h1>
+            <p class="updated" style="margin:2px 0 0;">DeHa Password Manager · Last updated: 2026-12-24</p>
+          </div>
+        </div>
 
         <p>
           DeHa Password Manager is a Chrome extension that stores business and
@@ -90,30 +100,72 @@
           When you create a vault, DeHa stores an encrypted vault in this
           browser’s IndexedDB. Encrypted records can include site profiles,
           field mappings, company names, account titles, usernames, identifiers,
-          and secrets you save. Search metadata is also encrypted at rest.
+          secrets you save, identity documents, payment cards, bank accounts,
+          postal addresses, secure notes, project secrets, TOTP seeds, and
+          software passkeys. Search metadata is also encrypted at rest.
+        </p>
+        <p>
+          If you turn on “Suggest saved logins while locked”,
+          DeHa also stores the website addresses that have saved logins, and
+          how many, in this browser’s local storage. That list does not include
+          titles, usernames, or passwords. It is deleted when you turn the
+          setting off. The setting is off until you turn it on.
         </p>
         <p>
           An unlocked session may keep vault key material in
           <code>chrome.storage.session</code> so the side panel and vault page
-          can work until you lock, idle-lock, or Chrome discards the session.
+          can work until you lock or the inactivity time ends. If that time is
+          1 hour or longer and you leave the vault unlocked, DeHa also keeps a
+          wrapped copy of that key material in this browser’s IndexedDB so the
+          vault can stay unlocked after Chrome closes or the computer restarts,
+          until you lock or the time expires. That wrapping key is not
+          hardware-backed.
         </p>
         <p>
-          Optional host permissions are requested only for a site origin you
-          fill. DeHa does not receive a default content script on every website.
+          DeHa runs one login script on HTTPS pages so it can show saved logins
+          on a field and ask, after you submit a login, whether to save it.
+          That script does not receive the vault. Optional host permission is
+          still requested for one site when you Fill it, or for all HTTPS pages
+          when you turn on Chrome Pilot Control.
         </p>
 
         <h2>Data sent to websites</h2>
         <p>
-          Values leave the vault only after you choose an account, review
-          destinations, and press Fill (or you explicitly capture selected
-          fields). DeHa does not automatically submit forms. The destination
-          website receives the values written into its fields.
+          Values leave the vault after you choose an account and press Fill,
+          after you pick a saved login on the field, after you explicitly
+          capture selected fields, or after Chrome Pilot asks DeHa to fill a
+          verified HTTPS tab while Chrome Pilot Control is on. If you submit a
+          login form yourself, DeHa can read that username and password in
+          order to ask whether to save them. They are stored only if you press
+          Save. Until then the password stays in memory and is not written to
+          browser storage. DeHa does not submit forms. The destination website
+          receives the values written into its fields.
+        </p>
+        <p>
+          TOTP codes are generated on this device and written into the page
+          only after you choose Fill, or after Chrome Pilot asks for a
+          second-factor fill. The seed is not sent to the website. Software
+          passkey private keys stay in the vault. The website receives only the
+          public WebAuthn assertion or attestation.
+        </p>
+
+        <h2>Chrome Pilot</h2>
+        <p>
+          Chrome Pilot Control is off until you turn it on. When it is on, only
+          the Chrome Pilot extension may message DeHa. Chrome Pilot can ask
+          DeHa to find accounts, fill a login, generate a password, or save a
+          pending login on a verified HTTPS tab. The agent receives account
+          references and status. It does not receive passwords, TOTP seeds or
+          codes, passkey private keys, recovery codes, or backup files. A
+          filled website can still read values written into its own fields.
         </p>
 
         <h2>Data DeHa does not collect</h2>
         <p>
           DeHa does not include product telemetry, analytics, remote AI, remote
-          favicons, or a vendor backend in this version. Encrypted backups you
+          favicons, or a vendor backend in this version. Site icons in the login
+          list come from Chrome’s own favicon cache on this device; DeHa does not
+          download them. Encrypted backups you
           export are files you choose to save; they are not uploaded by DeHa.
         </p>
 
@@ -139,15 +191,48 @@
             <strong>sidePanel / contextMenus</strong> — open DeHa’s trusted UI.
           </li>
           <li>
-            <strong>alarms / idle</strong> — lock the vault when the machine is
-            idle or locked.
+            <strong>alarms / idle</strong> — apply the inactivity lock. The
+            vault locks when the computer locks only if that Settings option is
+            on.
+          </li>
+          <li>
+            <strong>declarativeContent</strong> — let Chrome change the toolbar
+            icon when an HTTPS page shows a password field. That check does not
+            send the page URL or field values to DeHa.
+          </li>
+          <li>
+            <strong>favicon</strong> — show the icon Chrome already keeps for a
+            saved login’s website. Chrome reads it from its local cache; no
+            request goes to the site or to DeHa.
+          </li>
+          <li>
+            <strong>nativeMessaging</strong> — after you turn on Agent broker
+            and approve a folder, DeHa can hand one approved secret to the
+            local host <code>com.deha.broker</code>, which writes it to a file
+            on this device. That host does not send the secret to a server.
+            The agent that asked does not receive the secret.
           </li>
           <li>
             <strong>optional</strong> <code>https://*/*</code>
             <strong>host permission</strong> — granted per origin when you Fill
-            that site, not as silent expansion to the whole web.
+            that site, for HTTPS login pages when you press Allow on login
+            pages, or for all HTTPS pages when you turn on Chrome Pilot
+            Control. It is not a required install permission.
+          </li>
+          <li>
+            <strong>optional</strong> <code>privacy</code> — requested only if
+            you turn on “Reduce Chrome autofill suggestions”. DeHa can then
+            turn off Chrome address autofill and prompts to save passwords for
+            this Chrome profile, when Chrome allows it. The setting is off
+            until you turn it on. DeHa does not change payment autofill and
+            does not delete saved Chrome passwords, addresses, or payment
+            methods.
           </li>
         </ul>
+        <p>
+          DeHa also accepts messages only from the Chrome Pilot extension id.
+          Web pages cannot message DeHa.
+        </p>
 
         <h2>Contact</h2>
         <p>
